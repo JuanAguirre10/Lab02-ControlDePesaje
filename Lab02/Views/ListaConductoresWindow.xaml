@@ -1,0 +1,62 @@
+﻿<Window x:Class="Lab02.Views.ListaConductoresWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:Lab02.ViewModels"
+        Title="Lista de conductores" Height="520" Width="740"
+        WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI"
+        Background="{StaticResource FondoBrush}">
+
+    <Window.DataContext>
+        <vm:ConductoresViewModel/>
+    </Window.DataContext>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource SuperficieBrush}"
+                BorderBrush="{StaticResource BordeBrush}" BorderThickness="0,0,0,1" Padding="14,10">
+            <Grid>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Lista de conductores" Style="{StaticResource TituloPantalla}"/>
+                    <TextBlock Text="Consulta" Style="{StaticResource Subtitulo}"/>
+                </StackPanel>
+                <Button Content="Cerrar" IsCancel="True" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="16,14">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,6">
+                <TextBlock Text="Buscar:" VerticalAlignment="Center" Margin="0,0,6,0"
+                           Style="{StaticResource Subtitulo}"/>
+                <TextBox Width="240" Margin="0"
+                         Text="{Binding Busqueda, UpdateSourceTrigger=PropertyChanged}"
+                         ToolTip="Filtrar por nombre, licencia o transporte"/>
+            </StackPanel>
+
+            <DataGrid Grid.Row="1" ItemsSource="{Binding Vista}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Nombre del conductor" Width="1.5*" Binding="{Binding Nombre}"/>
+                    <DataGridTextColumn Header="Licencia" Width="*" Binding="{Binding Licencia}"/>
+                    <DataGridTextColumn Header="Transporte" Width="1.7*" Binding="{Binding Transporte}"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+
+        <StatusBar Grid.Row="2">
+            <StatusBarItem>
+                <TextBlock Text="{Binding Mostrados, StringFormat=Conductores listados: {0}}"
+                           Style="{StaticResource TextoEstado}"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>

@@ -1,0 +1,88 @@
+﻿<Window x:Class="Lab02.Views.ReporteCargasWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:Lab02.ViewModels"
+        Title="Reporte de cargas" Height="580" Width="940"
+        WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI"
+        Background="{StaticResource FondoBrush}">
+
+    <Window.DataContext>
+        <vm:ReporteCargasViewModel/>
+    </Window.DataContext>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource SuperficieBrush}"
+                BorderBrush="{StaticResource BordeBrush}" BorderThickness="0,0,0,1" Padding="14,10">
+            <Grid>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Reporte de cargas" Style="{StaticResource TituloPantalla}"/>
+                    <TextBlock Text="Reportes" Style="{StaticResource Subtitulo}"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Button Content="Recalcular" Command="{Binding RecalcularCommand}" Margin="0,0,8,0"/>
+                    <Button Content="Cerrar" IsCancel="True"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <GroupBox Grid.Row="1" Header="Totales" Margin="16,14,16,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Productos movidos" Style="{StaticResource Subtitulo}"/>
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding ProductosMovidos}" Style="{StaticResource ValorResumen}"/>
+
+                <TextBlock Grid.Row="0" Grid.Column="1" Text="Operaciones" Style="{StaticResource Subtitulo}"/>
+                <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding TotalOperaciones}" Style="{StaticResource ValorResumen}"/>
+
+                <TextBlock Grid.Row="0" Grid.Column="2" Text="Carga neta total" Style="{StaticResource Subtitulo}"/>
+                <TextBlock Grid.Row="1" Grid.Column="2" Style="{StaticResource ValorResumen}"
+                           Text="{Binding TotalNeto, StringFormat={}{0:N0} kg}"/>
+            </Grid>
+        </GroupBox>
+
+        <Grid Grid.Row="2" Margin="16,10,16,14">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Text="Consolidado por producto" FontWeight="SemiBold" Margin="1,0,0,5"/>
+
+            <DataGrid Grid.Row="1" ItemsSource="{Binding Resumen}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Producto" Width="2*" Binding="{Binding Producto}"/>
+                    <DataGridTextColumn Header="Operaciones" Width="*" Binding="{Binding Operaciones}"/>
+                    <DataGridTextColumn Header="Neto total (kg)" Width="1.2*"
+                                        Binding="{Binding PesoNetoTotal, StringFormat={}{0:N0}}"/>
+                    <DataGridTextColumn Header="Promedio (kg)" Width="1.2*"
+                                        Binding="{Binding PesoPromedio, StringFormat={}{0:N0}}"/>
+                    <DataGridTextColumn Header="Mayor carga (kg)" Width="1.2*"
+                                        Binding="{Binding MayorCarga, StringFormat={}{0:N0}}"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+
+        <StatusBar Grid.Row="3">
+            <StatusBarItem>
+                <TextBlock Text="{Binding MensajeEstado}" Style="{StaticResource TextoEstado}"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>

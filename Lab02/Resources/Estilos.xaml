@@ -1,0 +1,515 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ============================================================
+         Paleta clara y sobria. Un solo color de acento (verde), usado
+         con moderación: botón principal, foco y fila seleccionada.
+         El resto es gris neutro, como cualquier aplicación de gestión.
+         ============================================================ -->
+    <SolidColorBrush x:Key="FondoBrush"             Color="#F0F0F0"/>
+    <SolidColorBrush x:Key="SuperficieBrush"        Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="CabeceraBrush"          Color="#E8E8E8"/>
+    <SolidColorBrush x:Key="BordeBrush"             Color="#C4C4C4"/>
+    <SolidColorBrush x:Key="BordeSuaveBrush"        Color="#E2E2E2"/>
+    <SolidColorBrush x:Key="AcentoBrush"            Color="#2E6B4F"/>
+    <SolidColorBrush x:Key="AcentoOscuroBrush"      Color="#245740"/>
+    <SolidColorBrush x:Key="AcentoClaroBrush"       Color="#DCE9E2"/>
+    <SolidColorBrush x:Key="PeligroBrush"           Color="#A93226"/>
+    <SolidColorBrush x:Key="TextoPrimarioBrush"     Color="#1E1E1E"/>
+    <SolidColorBrush x:Key="TextoSecundarioBrush"   Color="#5A5A5A"/>
+    <SolidColorBrush x:Key="FilaAlternaBrush"       Color="#F7F7F7"/>
+    <SolidColorBrush x:Key="DeshabilitadoBrush"     Color="#D8D8D8"/>
+
+    <!-- ============================================================
+         Tipografía
+         ============================================================ -->
+    <Style TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource TextoPrimarioBrush}"/>
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="FontSize" Value="12"/>
+        <!-- Con muchas columnas el texto de las grillas no entra; así se
+             corta con puntos suspensivos en vez de partirse a la mitad. -->
+        <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+    </Style>
+
+    <Style x:Key="TituloPantalla" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource TextoPrimarioBrush}"/>
+    </Style>
+
+    <Style x:Key="Subtitulo" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Foreground" Value="{StaticResource TextoSecundarioBrush}"/>
+    </Style>
+
+    <Style x:Key="ValorResumen" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="15"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource TextoPrimarioBrush}"/>
+    </Style>
+
+    <Style TargetType="Label">
+        <Setter Property="Foreground" Value="{StaticResource TextoPrimarioBrush}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="Padding" Value="0,0,0,3"/>
+    </Style>
+
+    <!-- ============================================================
+         Cuadros de texto
+         ============================================================ -->
+    <ControlTemplate x:Key="PlantillaEntrada" TargetType="{x:Type TextBoxBase}">
+        <Border x:Name="borde" Background="{StaticResource SuperficieBrush}"
+                BorderBrush="{StaticResource BordeBrush}" BorderThickness="1"
+                CornerRadius="2">
+            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"
+                          VerticalAlignment="Center" Focusable="False"/>
+        </Border>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="borde" Property="BorderBrush" Value="#8A8A8A"/>
+            </Trigger>
+            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                <Setter TargetName="borde" Property="BorderBrush" Value="{StaticResource AcentoBrush}"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="borde" Property="Background" Value="#F4F4F4"/>
+                <Setter TargetName="borde" Property="BorderBrush" Value="{StaticResource BordeSuaveBrush}"/>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <Style TargetType="TextBox">
+        <Setter Property="Foreground" Value="{StaticResource TextoPrimarioBrush}"/>
+        <Setter Property="SelectionBrush" Value="{StaticResource AcentoBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="6,5"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="Margin" Value="0,0,0,10"/>
+        <Setter Property="Template" Value="{StaticResource PlantillaEntrada}"/>
+    </Style>
+
+    <!-- PasswordBox deriva de Control, no de TextBoxBase, así que no
+         puede reutilizar la plantilla anterior: necesita la suya. -->
+    <ControlTemplate x:Key="PlantillaClave" TargetType="{x:Type PasswordBox}">
+        <Border x:Name="borde" Background="{StaticResource SuperficieBrush}"
+                BorderBrush="{StaticResource BordeBrush}" BorderThickness="1"
+                CornerRadius="2">
+            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"
+                          VerticalAlignment="Center" Focusable="False"/>
+        </Border>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="borde" Property="BorderBrush" Value="#8A8A8A"/>
+            </Trigger>
+            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                <Setter TargetName="borde" Property="BorderBrush" Value="{StaticResource AcentoBrush}"/>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <Style TargetType="PasswordBox">
+        <Setter Property="Foreground" Value="{StaticResource TextoPrimarioBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="6,5"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="Margin" Value="0,0,0,10"/>
+        <Setter Property="Template" Value="{StaticResource PlantillaClave}"/>
+    </Style>
+
+    <!-- ============================================================
+         Botones
+         ============================================================ -->
+    <Style TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource SuperficieBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource TextoPrimarioBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BordeBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="14,6"/>
+        <Setter Property="MinWidth" Value="90"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Margin" Value="0,3"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="borde" Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="2" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="borde" Property="Background" Value="#F2F6F4"/>
+                            <Setter TargetName="borde" Property="BorderBrush" Value="{StaticResource AcentoBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="borde" Property="Background" Value="#E4EDE8"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="borde" Property="Background" Value="#F4F4F4"/>
+                            <Setter TargetName="borde" Property="BorderBrush" Value="{StaticResource BordeSuaveBrush}"/>
+                            <Setter Property="Foreground" Value="#9A9A9A"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Botón de la acción principal de cada pantalla -->
+    <Style x:Key="BotonPrincipal" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Background" Value="{StaticResource AcentoBrush}"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="BorderBrush" Value="{StaticResource AcentoOscuroBrush}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="borde" Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="2" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="borde" Property="Background" Value="{StaticResource AcentoOscuroBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="borde" Property="Background" Value="{StaticResource DeshabilitadoBrush}"/>
+                            <Setter TargetName="borde" Property="BorderBrush" Value="{StaticResource BordeBrush}"/>
+                            <Setter Property="Foreground" Value="#8A8A8A"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="BotonPeligro" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Foreground" Value="{StaticResource PeligroBrush}"/>
+    </Style>
+
+    <!-- ============================================================
+         Panel con título. Es el recurso de agrupación de todo el
+         sistema: un rótulo normal sobre un recuadro con borde.
+         ============================================================ -->
+    <Style TargetType="GroupBox">
+        <Setter Property="Margin" Value="0,0,0,14"/>
+        <Setter Property="Padding" Value="12"/>
+        <Setter Property="Foreground" Value="{StaticResource TextoPrimarioBrush}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="GroupBox">
+                    <StackPanel>
+                        <TextBlock Text="{TemplateBinding Header}" FontSize="12"
+                                   FontWeight="SemiBold" Margin="1,0,0,5"
+                                   Foreground="{StaticResource TextoPrimarioBrush}"/>
+                        <Border Background="{StaticResource SuperficieBrush}"
+                                BorderBrush="{StaticResource BordeBrush}" BorderThickness="1"
+                                CornerRadius="2" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter/>
+                        </Border>
+                    </StackPanel>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ============================================================
+         Listas desplegables
+         ============================================================ -->
+    <Style x:Key="FlechaCombo" TargetType="ToggleButton">
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="ClickMode" Value="Press"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Grid>
+                        <Border x:Name="fondo" Background="{StaticResource SuperficieBrush}"
+                                BorderBrush="{StaticResource BordeBrush}" BorderThickness="1"
+                                CornerRadius="2"/>
+                        <Path x:Name="flecha" HorizontalAlignment="Right" VerticalAlignment="Center"
+                              Margin="0,0,9,0" Data="M 0 0 L 4 4 L 8 0 Z"
+                              Fill="{StaticResource TextoSecundarioBrush}"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="fondo" Property="BorderBrush" Value="#8A8A8A"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="fondo" Property="BorderBrush" Value="{StaticResource AcentoBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="ComboBoxItem">
+        <Setter Property="Foreground" Value="{StaticResource TextoPrimarioBrush}"/>
+        <Setter Property="Padding" Value="8,5"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBoxItem">
+                    <Border x:Name="b" Background="Transparent" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsHighlighted" Value="True">
+                            <Setter TargetName="b" Property="Background" Value="{StaticResource AcentoClaroBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="b" Property="Background" Value="{StaticResource AcentoClaroBrush}"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="ComboBox">
+        <Setter Property="Foreground" Value="{StaticResource TextoPrimarioBrush}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="Height" Value="27"/>
+        <Setter Property="Margin" Value="0,0,0,10"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBox">
+                    <Grid>
+                        <ToggleButton Style="{StaticResource FlechaCombo}"
+                                      IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"/>
+                        <ContentPresenter x:Name="PART_ContentSite" Margin="7,0,24,0"
+                                          VerticalAlignment="Center" IsHitTestVisible="False"
+                                          Content="{TemplateBinding SelectionBoxItem}"
+                                          ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                          ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
+                                          TextElement.Foreground="{StaticResource TextoPrimarioBrush}"/>
+                        <Popup x:Name="PART_Popup" AllowsTransparency="True" Focusable="False"
+                               IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom">
+                            <Border Background="{StaticResource SuperficieBrush}"
+                                    BorderBrush="{StaticResource BordeBrush}" BorderThickness="1"
+                                    MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                                    MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                                <ScrollViewer>
+                                    <StackPanel IsItemsHost="True" Margin="0,2"/>
+                                </ScrollViewer>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.55"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ============================================================
+         Menú
+         ============================================================ -->
+    <ControlTemplate x:Key="MenuRaiz" TargetType="MenuItem">
+        <Grid>
+            <Border x:Name="b" Background="Transparent" Padding="11,6">
+                <ContentPresenter ContentSource="Header"
+                                  TextElement.Foreground="{StaticResource TextoPrimarioBrush}"
+                                  TextElement.FontSize="12"/>
+            </Border>
+            <Popup x:Name="PART_Popup" AllowsTransparency="True" Focusable="False"
+                   IsOpen="{TemplateBinding IsSubmenuOpen}" Placement="Bottom">
+                <Border Background="{StaticResource SuperficieBrush}"
+                        BorderBrush="{StaticResource BordeBrush}" BorderThickness="1"
+                        Padding="0,3" MinWidth="165">
+                    <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle"/>
+                </Border>
+            </Popup>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsHighlighted" Value="True">
+                <Setter TargetName="b" Property="Background" Value="{StaticResource AcentoClaroBrush}"/>
+            </Trigger>
+            <Trigger Property="IsSubmenuOpen" Value="True">
+                <Setter TargetName="b" Property="Background" Value="{StaticResource AcentoClaroBrush}"/>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="MenuOpcion" TargetType="MenuItem">
+        <Border x:Name="b" Background="Transparent" Padding="20,6">
+            <ContentPresenter ContentSource="Header" VerticalAlignment="Center"
+                              TextElement.Foreground="{StaticResource TextoPrimarioBrush}"
+                              TextElement.FontSize="12"/>
+        </Border>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsHighlighted" Value="True">
+                <Setter TargetName="b" Property="Background" Value="{StaticResource AcentoClaroBrush}"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="b" Property="Opacity" Value="0.45"/>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <Style TargetType="MenuItem">
+        <Setter Property="Foreground" Value="{StaticResource TextoPrimarioBrush}"/>
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Style.Triggers>
+            <Trigger Property="Role" Value="TopLevelHeader">
+                <Setter Property="Template" Value="{StaticResource MenuRaiz}"/>
+            </Trigger>
+            <Trigger Property="Role" Value="TopLevelItem">
+                <Setter Property="Template" Value="{StaticResource MenuRaiz}"/>
+            </Trigger>
+            <Trigger Property="Role" Value="SubmenuItem">
+                <Setter Property="Template" Value="{StaticResource MenuOpcion}"/>
+            </Trigger>
+            <Trigger Property="Role" Value="SubmenuHeader">
+                <Setter Property="Template" Value="{StaticResource MenuOpcion}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style TargetType="Menu">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{StaticResource TextoPrimarioBrush}"/>
+        <Setter Property="Padding" Value="0"/>
+    </Style>
+
+    <!-- ============================================================
+         Tablas
+         ============================================================ -->
+    <Style TargetType="DataGridColumnHeader">
+        <Setter Property="Background" Value="{StaticResource CabeceraBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource TextoPrimarioBrush}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="Padding" Value="8,7"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BordeBrush}"/>
+        <Setter Property="BorderThickness" Value="0,0,1,1"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+    </Style>
+
+    <Style TargetType="DataGridCell">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{StaticResource TextoPrimarioBrush}"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="8,0"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DataGridCell">
+                    <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="DataGridRow">
+        <Setter Property="Background" Value="{StaticResource SuperficieBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource TextoPrimarioBrush}"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Style.Triggers>
+            <Trigger Property="AlternationIndex" Value="1">
+                <Setter Property="Background" Value="{StaticResource FilaAlternaBrush}"/>
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#EDF3F0"/>
+            </Trigger>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="{StaticResource AcentoClaroBrush}"/>
+                <Setter Property="Foreground" Value="{StaticResource TextoPrimarioBrush}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style TargetType="DataGrid">
+        <Setter Property="Background" Value="{StaticResource SuperficieBrush}"/>
+        <Setter Property="RowBackground" Value="{StaticResource SuperficieBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BordeBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+        <Setter Property="HorizontalGridLinesBrush" Value="{StaticResource BordeSuaveBrush}"/>
+        <Setter Property="RowHeight" Value="26"/>
+        <Setter Property="HeadersVisibility" Value="Column"/>
+        <Setter Property="CanUserResizeRows" Value="False"/>
+        <Setter Property="AlternationCount" Value="2"/>
+        <Setter Property="AutoGenerateColumns" Value="False"/>
+        <Setter Property="IsReadOnly" Value="True"/>
+        <Setter Property="CanUserAddRows" Value="False"/>
+        <Setter Property="SelectionMode" Value="Single"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+    </Style>
+
+    <!-- ============================================================
+         Selectores y fechas
+         ============================================================ -->
+    <Style TargetType="CheckBox">
+        <Setter Property="Foreground" Value="{StaticResource TextoPrimarioBrush}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="Margin" Value="0,4"/>
+    </Style>
+
+    <Style TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{StaticResource TextoPrimarioBrush}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="Margin" Value="0,4"/>
+    </Style>
+
+    <Style TargetType="DatePicker">
+        <Setter Property="Background" Value="{StaticResource SuperficieBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BordeBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource TextoPrimarioBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Height" Value="27"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="Margin" Value="0,0,0,10"/>
+    </Style>
+
+    <Style TargetType="ProgressBar">
+        <Setter Property="Foreground" Value="{StaticResource AcentoBrush}"/>
+        <Setter Property="Background" Value="#E4E4E4"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BordeBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Height" Value="14"/>
+    </Style>
+
+    <!-- ============================================================
+         Barra de estado
+         El Foreground va explícito en cada TextBlock: el estilo
+         implícito de TextBlock gana sobre la herencia del
+         StatusBarItem, y si no se pone el texto puede quedar ilegible.
+         ============================================================ -->
+    <Style TargetType="StatusBar">
+        <Setter Property="Background" Value="{StaticResource CabeceraBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BordeBrush}"/>
+        <Setter Property="BorderThickness" Value="0,1,0,0"/>
+    </Style>
+
+    <Style TargetType="StatusBarItem">
+        <Setter Property="Padding" Value="10,4"/>
+    </Style>
+
+    <Style x:Key="TextoEstado" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource TextoSecundarioBrush}"/>
+        <Setter Property="FontSize" Value="12"/>
+    </Style>
+
+</ResourceDictionary>
